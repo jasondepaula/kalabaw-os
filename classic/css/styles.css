@@ -2016,7 +2016,7 @@ button {
   position: fixed;
   top: 34px;
   right: 8px;
-  z-index: 100;
+  z-index: 150;   /* above the welcome popup (100) so it always works, below the boot screen (200) */
   padding: 4px 8px;
   background-color: var(--yellow);
   border: 2px outset var(--face);
