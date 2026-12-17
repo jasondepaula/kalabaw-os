@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalabaw OS | your pocket carabao</title>
+  <meta name="description" content="Kalabaw OS is a retro virtual pet where your own pixel carabao lives. Feed it, scrub it, take it to the mud pit on hot days, plow the rice field for coins and come back every day. Its needs follow your real local weather.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <link rel="stylesheet" href="css/styles.css?v=53">
+
+  <!-- react + react dom + babel, same setup as class -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <noscript>Kalabaw OS needs JavaScript turned on to wake up your carabao.</noscript>
+
+  <!-- split into a few files so it's easier to read. data has to load first, app last -->
+  <script type="text/babel" src="js/data.jsx?v=53"></script>
+  <script type="text/babel" src="js/buddy.jsx?v=53"></script>
+  <script type="text/babel" src="js/art.jsx?v=53"></script>
+  <script type="text/babel" src="js/sound.jsx?v=53"></script>
+  <script type="text/babel" src="js/game.jsx?v=53"></script>
+  <script type="text/babel" src="js/rewards.jsx?v=53"></script>
+  <script type="text/babel" src="js/windows.jsx?v=53"></script>
+  <script type="text/babel" src="js/minigames.jsx?v=53"></script>
+  <script type="text/babel" src="js/farm.jsx?v=53"></script>
+  <script type="text/babel" src="js/field.jsx?v=53"></script>
+  <script type="text/babel" src="js/store.jsx?v=53"></script>
+  <script type="text/babel" src="js/dev.jsx?v=53"></script>
+  <script type="text/babel" src="js/grader.jsx?v=53"></script>
+  <script type="text/babel" src="js/app.jsx?v=53"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalabaw OS classic | your pocket carabao</title>
+  <meta name="description" content="Kalabaw OS is a retro virtual pet where your own pixel carabao lives. Feed it, scrub it, take it to the mud pit on hot days, plow the rice field for coins and come back every day. Its needs follow your real local weather.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- react + react dom + babel, same setup as class -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+  <!-- this folder is the original class version from before the AI revamp. it saves separately (kalabawClassic... keys) -->
+  <a class="classic-back" href="../index.html">&larr; Back to the new version</a>
+
+  <div id="root"></div>
+
+  <noscript>Kalabaw OS needs JavaScript turned on to wake up your carabao.</noscript>
+
+  <!-- split into a few files so it's easier to read. data has to load first, app last -->
+  <script type="text/babel" src="js/data.jsx"></script>
+  <script type="text/babel" src="js/game.jsx"></script>
+  <script type="text/babel" src="js/windows.jsx"></script>
+  <script type="text/babel" src="js/farm.jsx"></script>
+  <script type="text/babel" src="js/field.jsx"></script>
+  <script type="text/babel" src="js/store.jsx"></script>
+  <script type="text/babel" src="js/app.jsx"></script>
+</body>
+</html>

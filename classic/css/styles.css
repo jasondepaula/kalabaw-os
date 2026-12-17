@@ -1,0 +1,2041 @@
+/* Kalabaw OS styles
+   look: an old windows 98 desktop in my wallow weather colors.
+   no web fonts, just the ones already on everyone's computer, like real old sites. */
+
+:root {
+  /* colors */
+  --ink: #2b1a0e;
+  --mud: #6b4423;
+  --mud-light: #b08850;
+  --olive: #556b2f;
+  --yellow: #ffe600;
+  --lime: #9be564;
+  --cream: #fff3cf;
+  --face: #ece0bd;        /* the "gray" of the windows, but beige */
+  --face-dark: #a8936a;
+  --paper: #fffdf2;
+  --blue: #0000ee;
+  --red: #c0161b;
+  --muted: #6e604c;
+  --lcd: #c7d99a;
+  --lcd-ink: #26360f;
+  --bg: var(--olive);
+  --bg-dots: var(--mud);
+
+  /* fonts */
+  --ui-font: Verdana, Tahoma, Geneva, sans-serif;
+  --voice-font: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+  --display-font: "Arial Black", "Arial Bold", Gadget, sans-serif;
+  --counter-font: "Courier New", Courier, monospace;
+}
+
+/* night mode gets turned on by react when its dark where you are */
+body.night {
+  --bg: #1c2340;
+  --bg-dots: #34407a;
+}
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--ui-font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dots) 3px, transparent 3px);
+  background-size: 28px 28px;
+  transition: background-color 0.6s;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.pixel {
+  image-rendering: pixelated;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* dark line + yellow glow so you can see it on every color */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--yellow);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ---------- scrolling news on top ---------- */
+
+.ticker {
+  overflow: hidden;
+  background-color: var(--blue);
+  border-bottom: 2px solid var(--ink);
+}
+
+.ticker-text {
+  display: inline-block;
+  padding: 5px 0 5px 100%;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: scroll 40s linear infinite;
+}
+
+.ticker:hover .ticker-text {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* ---------- desktop layout ---------- */
+
+.desktop {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5.5rem;
+}
+
+.col-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.col-side {
+  flex: 0 0 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.win-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.win-row > .window {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.empty-desktop {
+  padding: 0.75rem 1rem;
+  background-color: var(--cream);
+  border: 2px outset var(--cream);
+}
+
+
+/* ---------- windows (win98 style) ---------- */
+
+.window {
+  padding: 3px;
+  background-color: var(--face);
+  border: 3px outset var(--face);
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 3px 2px 6px;
+  /* gradient title bar like windows 98, but mud colored */
+  background-image: linear-gradient(to right, var(--mud), var(--mud-light));
+  color: #fff;
+}
+
+.title-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.title-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.title-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 24px;
+  background-color: var(--face);
+  color: var(--ink);
+  border: 2px outset var(--face);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.title-btn:active {
+  border-style: inset;
+}
+
+.window-body {
+  padding: 12px 10px 10px;
+}
+
+
+/* ---------- buttons + inputs ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  background-color: var(--face);
+  color: var(--ink);
+  border: 2px outset var(--face);
+  font-size: 0.8125rem;
+}
+
+.btn:active {
+  border-style: inset;
+}
+
+/* main buttons are yellow like wallow weather */
+.btn-yellow {
+  background-color: var(--yellow);
+  border-color: var(--yellow);
+  font-weight: 700;
+}
+
+.btn-yellow:hover {
+  background-color: var(--lime);
+  border-color: var(--lime);
+}
+
+.btn:disabled,
+.btn-yellow:disabled {
+  background-color: var(--face);
+  border-color: var(--face);
+  cursor: not-allowed;
+  color: var(--face-dark);
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.btn:disabled:active {
+  border-style: outset;
+}
+
+.btn-small {
+  min-height: 28px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.input-row input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 6px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+  font-size: 0.8125rem;
+}
+
+.input-row input::placeholder {
+  color: var(--muted);
+}
+
+.error-msg {
+  margin-top: 10px;
+  padding: 6px 8px;
+  background-color: #ffe1e1;
+  border: 2px dashed var(--red);
+  color: #8a0000;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+
+/* ---------- the farm (kalabaw.exe) ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-bottom: 2px groove var(--face);
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 2px 9px;
+  background-color: var(--face);
+  border: 2px solid transparent;
+  font-size: 0.8125rem;
+}
+
+.tool-btn img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.tool-btn:hover {
+  border: 2px outset var(--face);
+}
+
+.tool-btn:active,
+.tool-btn.is-on {
+  border: 2px inset var(--face);
+  background-color: #f7efd8;
+}
+
+.toolbar-line {
+  width: 2px;
+  height: 26px;
+  margin: 0 4px;
+  border-left: 2px groove var(--face);
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  margin-top: 4px;
+  border: 2px inset var(--face);
+  background-color: #8fb7e0;
+  user-select: none;
+  touch-action: none;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.prop {
+  position: absolute;
+  pointer-events: none;
+}
+
+.prop-label {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  background-color: rgba(43, 26, 14, 0.7);
+  color: var(--cream);
+  font-size: 0.6875rem;
+  pointer-events: none;
+}
+
+/* the carabao. left/bottom/width are set in react */
+.carabao {
+  position: absolute;
+  z-index: 2;
+  transform: translateX(-50%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tool-brush .carabao {
+  cursor: url("../images/game/tool-brush.png") 8 8, crosshair;
+}
+
+.carabao.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25));
+  margin-bottom: 1.5%;
+}
+
+.carabao-body {
+  position: relative;
+}
+
+.carabao-img {
+  width: 100%;
+  pointer-events: none;
+}
+
+/* little bounce while eating */
+.carabao.is-eating .carabao-body {
+  animation: chew 0.3s steps(2) infinite;
+}
+
+@keyframes chew {
+  50% {
+    margin-top: 2px;
+  }
+}
+
+/* sinks a bit into the mud */
+.carabao.is-wallowing .carabao-body {
+  animation: wallow 1s ease-in-out infinite;
+}
+
+@keyframes wallow {
+  50% {
+    margin-top: 4%;
+  }
+}
+
+/* [AI ASSISTED BELOW] mud layers only cover the carabao because of mask-image (set in react) */
+.mud-layer {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/game/mud-texture.png");
+  background-size: 40% auto;
+  image-rendering: pixelated;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.mud-heavy {
+  background-image: url("../images/game/mud-heavy.png");
+  background-size: 100% 100%;
+}
+/* [END AI ASSISTED] */
+
+.wear {
+  position: absolute;
+  pointer-events: none;
+}
+
+.zzz {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  top: -40%;
+  font-family: var(--display-font);
+  font-size: 1.6rem;
+  color: #fff;
+  animation: float 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.zzz span {
+  font-size: 1.1rem;
+  margin-left: 0.1rem;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.5;
+  }
+}
+
+/* the carabao talks in comic sans */
+.speech {
+  position: absolute;
+  z-index: 4;
+  max-width: 46%;
+  padding: 5px 10px;
+  transform: translateX(-50%);
+  background-color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-family: var(--voice-font);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background-color: #fff;
+  border-right: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* [AI ASSISTED BELOW] particles that float up and fade (hearts, bubbles, water, mud) */
+.particle {
+  position: absolute;
+  z-index: 3;
+  width: 1.4%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  animation: rise 1s ease-out forwards;
+}
+
+.particle-heart {
+  background-image: url("../images/icons/heart.png");
+  background-size: 100%;
+  image-rendering: pixelated;
+  width: 2.2%;
+}
+
+.particle-bubble {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background-color: rgba(180, 220, 255, 0.4);
+}
+
+.particle-sparkle {
+  background-color: #fff9b0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  width: 2%;
+}
+
+.particle-drop {
+  background-color: #8fd0ff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  animation-name: fall;
+}
+
+.particle-splash,
+.particle-crumb {
+  background-color: #5a3a1c;
+  border-radius: 50%;
+  animation-name: splash;
+}
+
+.particle-crumb {
+  background-color: #8fbf4a;
+  width: 1%;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-300%);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(300%) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splash {
+  50% {
+    transform: translateY(-200%);
+  }
+  to {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+/* [END AI ASSISTED] */
+
+/* weather on top of the whole scene */
+.weather-fx {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
+.is-rain .weather-fx {
+  background-color: rgba(60, 80, 110, 0.18);
+  background-image: repeating-linear-gradient(105deg, transparent 0 14px, rgba(220, 235, 255, 0.55) 14px 15px, transparent 15px 31px);
+  background-size: 100% 60px;
+  animation: rain 0.5s linear infinite;
+}
+
+@keyframes rain {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -16px 60px;
+  }
+}
+
+.is-night .weather-fx {
+  background-color: rgba(16, 24, 70, 0.55);
+  background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#fff9c4 1px, transparent 1.5px);
+  background-size: 37px 29px, 53px 41px;
+  background-position: 3px 5px, 20px 12px;
+}
+
+.is-hot .weather-fx {
+  background-image: radial-gradient(circle at 92% 0%, rgba(255, 200, 60, 0.5), transparent 40%);
+}
+
+.name-card {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 8%;
+  width: min(320px, 80%);
+  transform: translateX(-50%);
+  padding: 10px;
+  background-color: var(--face);
+  border: 3px outset var(--face);
+}
+
+.name-card label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.farm-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 4px 6px;
+}
+
+.needs {
+  flex: 1 1 300px;
+  display: grid;
+  gap: 4px;
+}
+
+.need {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.need-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 78px;
+  font-weight: 700;
+}
+
+.need-label img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+/* block style bar like old windows */
+.need-bar {
+  flex: 1;
+  height: 16px;
+  padding: 2px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.need-bar span {
+  display: block;
+  height: 100%;
+  background-image: repeating-linear-gradient(to right, #3a8f2a 0 8px, transparent 8px 10px);
+  transition: width 0.4s;
+}
+
+.need-mid .need-bar span {
+  background-image: repeating-linear-gradient(to right, #d9a400 0 8px, transparent 8px 10px);
+}
+
+.need-low .need-bar span {
+  background-image: repeating-linear-gradient(to right, var(--red) 0 8px, transparent 8px 10px);
+}
+
+.need-low .need-label {
+  color: var(--red);
+}
+
+.food-bag {
+  flex: 1 1 260px;
+}
+
+.food-bag-title {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.food-bag-title span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.food-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.food-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  background-color: #e8d9a8;
+  border: 2px outset #e8d9a8;
+  cursor: grab;
+}
+
+.food-item img {
+  width: 34px;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+.food-item:active {
+  border-style: inset;
+}
+
+.food-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.food-count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+/* status bar at the bottom of the window */
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.statusbar span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border: 2px inset var(--face);
+  font-size: 0.75rem;
+}
+
+.statusbar img {
+  width: 14px;
+  height: 14px;
+}
+
+.statusbar-mood {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+
+/* ---------- floating windows (rice field + store) ---------- */
+
+.float-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3.5rem 1rem 4.5rem;
+  overflow-y: auto;
+  background-color: rgba(43, 26, 14, 0.25);
+}
+
+.float-window {
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+
+/* ---------- rice field ---------- */
+
+.field-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.xp-bar {
+  display: block;
+  width: 220px;
+  height: 12px;
+  margin: 4px 0;
+  padding: 2px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.xp-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--blue);
+}
+
+.field-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.field-stock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8125rem;
+}
+
+.field-stock span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-stock img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.plow-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.plow-game {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: var(--cream);
+  border: 2px inset var(--face);
+}
+
+.plow-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.plow-top span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.plow-top img {
+  width: 14px;
+}
+
+/* the row the carabao plows across */
+.furrow {
+  position: relative;
+  height: 56px;
+  margin-bottom: 10px;
+  background-color: #c9b25a;
+  background-image: radial-gradient(#a88f3a 1.5px, transparent 2px);
+  background-size: 9px 7px;
+  border: 2px solid var(--ink);
+}
+
+.furrow-done {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: #5a3a1c;
+  background-image: repeating-linear-gradient(to bottom, #6b4423 0 5px, #4a2e14 5px 8px);
+  transition: width 0.25s;
+}
+
+.furrow-carabao {
+  position: absolute;
+  bottom: 2px;
+  width: 64px;
+  margin-left: -32px;
+  transform: scaleX(-1);
+  transition: left 0.25s;
+}
+
+.furrow-carabao.is-stumbling {
+  animation: stumble 0.1s linear 4;
+}
+
+@keyframes stumble {
+  50% {
+    margin-left: -36px;
+  }
+}
+
+.gauge {
+  position: relative;
+  height: 28px;
+  margin-bottom: 8px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.gauge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: #8fdc5a;
+  background-image: linear-gradient(to right, transparent 30%, #3a8f2a 30% 70%, transparent 70%);
+}
+
+.gauge-needle {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 4px;
+  margin-left: -2px;
+  background-color: var(--ink);
+}
+
+.plow-feedback {
+  min-height: 1.5em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-push {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  font-size: 1rem;
+}
+
+.btn-push span {
+  margin-left: 6px;
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+
+.plow-done {
+  text-align: center;
+}
+
+.plow-big {
+  font-family: var(--display-font);
+  font-size: 1.5rem;
+}
+
+.plow-done .btn {
+  margin-top: 8px;
+}
+
+.plots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.plot {
+  flex: 1 1 140px;
+  border: 2px inset var(--face);
+  background-color: #fff;
+}
+
+.plot-ground {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 72px;
+  background-color: #c9b25a;
+  background-image: radial-gradient(#a88f3a 1.5px, transparent 2px);
+  background-size: 9px 7px;
+}
+
+/* plowed dirt = brown stripes */
+.plot-plowed .plot-ground,
+.plot-planted .plot-ground {
+  background-color: #5a3a1c;
+  background-image: repeating-linear-gradient(to bottom, #6b4423 0 6px, #4a2e14 6px 10px);
+}
+
+.plot-rice {
+  width: 64px;
+  image-rendering: pixelated;
+}
+
+.plot.is-ready .plot-ground {
+  box-shadow: inset 0 0 0 3px var(--yellow);
+}
+
+.plot-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  padding: 4px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.rain-note {
+  margin-top: 8px;
+}
+
+
+/* ---------- store ---------- */
+
+.store-scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 10px;
+  border: 2px inset var(--face);
+}
+
+.store-scene .scene-bg {
+  object-fit: cover;
+}
+
+.store-stall {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  height: 96%;
+  transform: translateX(-50%);
+}
+
+.store-sign {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-family: var(--display-font);
+  font-size: clamp(0.6rem, 1.6vw, 0.9rem);
+  letter-spacing: 1px;
+}
+
+.store-speech {
+  left: 3%;
+  top: 10%;
+  max-width: 36%;
+  transform: none;
+  font-size: 0.8125rem;
+}
+
+.store-speech::after {
+  left: auto;
+  right: 10px;
+  bottom: -8px;
+}
+
+.wallet-chip {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  background-color: var(--face);
+  border: 2px outset var(--face);
+  font-weight: 700;
+}
+
+.wallet-chip img {
+  width: 16px;
+}
+
+.shop-heading {
+  margin: 12px 0 4px;
+  font-size: 0.8125rem;
+}
+
+.shop-list {
+  list-style: none;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.shop-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+}
+
+.shop-row + .shop-row {
+  border-top: 1px dotted var(--face-dark);
+}
+
+.shop-img {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  object-fit: contain;
+  background-color: #c9b25a;
+  border: 2px inset var(--face);
+}
+
+.shop-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.shop-text strong,
+.shop-text span {
+  display: block;
+}
+
+.shop-text span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.shop-stats {
+  color: #2f7a20 !important;
+}
+
+.shop-owned {
+  width: 4.5rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--muted);
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 4rem;
+  font-weight: 700;
+}
+
+.price img {
+  width: 14px;
+}
+
+.price s {
+  margin-right: 2px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+
+/* ---------- today ---------- */
+
+.streak {
+  font-size: 0.875rem;
+}
+
+.streak strong {
+  font-family: var(--display-font);
+  font-size: 1.75rem;
+  color: var(--mud);
+}
+
+.week {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+
+.week-day {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  height: 32px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.week-day.is-done {
+  background-color: var(--lime);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.week-day img {
+  width: 20px;
+}
+
+.today-note,
+.grow-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.grow-note strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+.today-heading {
+  margin: 12px 0 4px;
+  font-size: 0.8125rem;
+}
+
+.tasks {
+  list-style: none;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+}
+
+.tasks li + li {
+  border-top: 1px dotted var(--face-dark);
+}
+
+.task-text {
+  flex: 1;
+}
+
+.task-progress {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tasks .is-claimed .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-claimed {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2f7a20;
+}
+
+
+/* ---------- welcome back popup ---------- */
+
+.welcome .window-body p + p,
+.welcome ul {
+  margin-top: 8px;
+}
+
+.welcome-streak strong,
+.welcome-reward {
+  font-family: var(--display-font);
+  font-size: 1.4rem;
+}
+
+.welcome-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.welcome-reward img {
+  width: 22px;
+}
+
+.welcome-grew {
+  font-weight: 700;
+  color: #2f7a20;
+}
+
+.welcome-needs {
+  padding-left: 1.2rem;
+  color: var(--red);
+}
+
+.welcome .btn {
+  margin-top: 12px;
+}
+
+
+/* ---------- boot up screen ---------- */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background-color: #000;
+  color: #c8c8c8;
+  font-family: var(--counter-font);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.boot-text {
+  min-height: 9rem;
+}
+
+.boot-text p {
+  white-space: pre-wrap;
+}
+
+.boot-splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.boot-logo {
+  width: 96px;
+  height: 96px;
+  border: 3px solid var(--yellow);
+}
+
+.boot-title {
+  font-family: var(--display-font);
+  font-size: 2.5rem;
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--mud);
+}
+
+/* loading bar made of little blocks, like old windows */
+.boot-bar {
+  width: 260px;
+  height: 22px;
+  padding: 3px;
+  border: 2px solid #c8c8c8;
+}
+
+.boot-bar span {
+  display: block;
+  height: 100%;
+  background-image: repeating-linear-gradient(to right, var(--lime) 0 10px, transparent 10px 13px);
+  transition: width 0.3s;
+}
+
+.boot-skip {
+  align-self: flex-end;
+  padding: 4px 12px;
+  background: none;
+  color: #c8c8c8;
+  border: 2px solid #c8c8c8;
+  font-family: var(--counter-font);
+}
+
+.boot-skip:hover {
+  background-color: #c8c8c8;
+  color: #000;
+}
+
+
+/* ---------- diary ---------- */
+
+.diary-page {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  background-color: var(--paper);
+  border: 2px inset var(--face);
+  font-family: var(--voice-font);
+  font-size: 0.875rem;
+}
+
+.diary-entry + .diary-entry {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--mud-light);
+}
+
+.diary-entry strong {
+  color: var(--mud);
+}
+
+.diary-empty {
+  color: var(--muted);
+}
+
+.diary-note {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
+/* ---------- weather ---------- */
+
+.report-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.report-temp {
+  font-family: var(--display-font);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.report-text {
+  margin: 8px 0;
+}
+
+.verdict {
+  font-weight: 700;
+  color: var(--mud);
+}
+
+.report-loading {
+  font-weight: 700;
+}
+
+.report-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px groove var(--face);
+}
+
+.report-controls form {
+  width: 100%;
+}
+
+
+/* ---------- chores (lined notebook paper) ---------- */
+
+.paper {
+  margin-bottom: 8px;
+  padding: 6px 8px 0 2.2rem;
+  background-color: var(--paper);
+  /* red margin line + blue lines */
+  background-image: linear-gradient(to right, transparent 1.6rem, #f28b8b 1.6rem, #f28b8b calc(1.6rem + 2px), transparent calc(1.6rem + 2px)), repeating-linear-gradient(to bottom, transparent 0 33px, #a9c4f5 33px 34px);
+  border: 2px inset var(--face);
+}
+
+.chores-left {
+  line-height: 28px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.chore-list {
+  list-style: none;
+}
+
+.chore-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.chore-list input {
+  appearance: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+  cursor: pointer;
+}
+
+.chore-list input:checked {
+  background-image: linear-gradient(45deg, transparent 38%, var(--ink) 38% 58%, transparent 58%);
+}
+
+.chore-list label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.chore-list .is-done label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 24px;
+  background-color: var(--face);
+  border: 2px outset var(--face);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: var(--red);
+}
+
+.delete-btn:active {
+  border-style: inset;
+}
+
+
+/* ---------- radio ---------- */
+
+.cassette {
+  padding: 10px;
+  background-color: var(--mud);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.25);
+}
+
+.cassette-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 14px, rgba(155, 229, 100, 0.6) 14px 16px);
+  border: 2px solid var(--ink);
+}
+
+.cassette-label span {
+  font-size: 0.75rem;
+  color: var(--red);
+}
+
+.reels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.reel {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background-color: var(--cream);
+  background-image: repeating-conic-gradient(var(--ink) 0 12deg, var(--cream) 12deg 60deg);
+  box-shadow: inset 0 0 0 9px var(--cream);
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tape-window {
+  width: 64px;
+  height: 22px;
+  background-color: #1a0f07;
+  border: 2px solid var(--ink);
+}
+
+.tape-note {
+  margin: 8px 0;
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+/* white list box like old windows */
+.tracklist {
+  list-style: none;
+  margin-bottom: 10px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+}
+
+.tracklist button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 8px;
+  text-align: left;
+  background: none;
+  border: none;
+}
+
+.track-num {
+  width: 1.6rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.tracklist button:hover {
+  background-color: var(--cream);
+}
+
+.tracklist .is-selected,
+.tracklist .is-selected:hover {
+  background-color: var(--blue);
+  color: #fff;
+}
+
+.tracklist .is-selected .track-num {
+  color: #fff;
+}
+
+.track-length {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+
+/* ---------- talk (like an old AIM chat) ---------- */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 170px;
+  overflow-y: auto;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background-color: #fff;
+  border: 2px inset var(--face);
+  font-size: 0.8125rem;
+}
+
+.chat-msg {
+  white-space: pre-wrap;
+}
+
+.chat-name {
+  font-weight: 700;
+}
+
+.chat-msg.assistant .chat-name {
+  color: var(--red);
+}
+
+.chat-msg.user .chat-name {
+  color: var(--blue);
+}
+
+/* the carabao's words are in comic sans */
+.chat-msg.assistant .chat-text {
+  font-family: var(--voice-font);
+  font-size: 0.875rem;
+}
+
+.chat-typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- about popup ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4rem 1rem 4rem;
+  overflow-y: auto;
+  background-color: rgba(43, 26, 14, 0.5);
+}
+
+.modal {
+  width: 100%;
+  max-width: 520px;
+}
+
+.about {
+  max-width: 64ch;
+}
+
+.about p + p {
+  margin-top: 8px;
+}
+
+.about-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  margin-bottom: 12px;
+  border: 2px inset var(--face);
+}
+
+.about h3 {
+  margin: 14px 0 4px;
+  font-size: 0.875rem;
+}
+
+.about ul {
+  padding-left: 1.2rem;
+}
+
+.credits {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.about .btn {
+  margin-top: 14px;
+}
+
+
+/* ---------- taskbar ---------- */
+
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 42px;
+  padding: 4px;
+  background-color: var(--face);
+  border-top: 3px outset var(--face);
+}
+
+.start-btn,
+.task-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  background-color: var(--face);
+  border: 2px outset var(--face);
+  font-size: 0.8125rem;
+}
+
+.start-btn {
+  font-weight: 700;
+}
+
+.start-btn img,
+.task-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.start-btn:active,
+.task-btn:active {
+  border-style: inset;
+}
+
+.task-buttons {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.task-btn {
+  flex: 0 1 150px;
+  min-width: 0;
+}
+
+/* open windows look pushed in, like a real taskbar */
+.task-btn.is-open {
+  border-style: inset;
+  background-color: #f7efd8;
+  font-weight: 700;
+}
+
+.task-btn:not(.is-open) {
+  color: var(--muted);
+}
+
+.task-btn:not(.is-open) img {
+  opacity: 0.6;
+}
+
+.task-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tray {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 2px inset var(--face);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.tray img {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* ---------- touch screens get bigger buttons ---------- */
+
+@media (pointer: coarse) {
+  .btn,
+  .input-row input {
+    min-height: 44px;
+  }
+
+  .title-btn,
+  .delete-btn {
+    width: 40px;
+    height: 38px;
+  }
+
+  .chore-list li,
+  .tracklist button {
+    min-height: 44px;
+  }
+
+  .paper {
+    background-image: linear-gradient(to right, transparent 1.6rem, #f28b8b 1.6rem, #f28b8b calc(1.6rem + 2px), transparent calc(1.6rem + 2px)), repeating-linear-gradient(to bottom, transparent 0 43px, #a9c4f5 43px 44px);
+  }
+
+  .chores-left {
+    line-height: 38px;
+  }
+
+  .chore-list input {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tool-btn {
+    min-height: 44px;
+  }
+
+  .taskbar {
+    height: 52px;
+  }
+}
+
+
+/* ---------- medium screens: carabao on top ---------- */
+
+@media (max-width: 1080px) {
+  .desktop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* farm first, then today/weather/diary, then the rest */
+  .col-main {
+    display: contents;
+  }
+
+  .window-farm {
+    order: 1;
+  }
+
+  .col-side {
+    order: 2;
+  }
+
+  .win-row {
+    order: 3;
+  }
+
+  .col-side {
+    flex: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .col-side > .window {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+}
+
+
+/* ---------- phones ---------- */
+
+@media (max-width: 600px) {
+  .desktop {
+    padding: 1rem 0.4rem 5.5rem;
+  }
+
+  .tool-btn {
+    padding: 2px 6px;
+  }
+
+  .speech {
+    max-width: 70%;
+    font-size: 0.8125rem;
+  }
+
+  .shop-owned {
+    display: none;
+  }
+
+  /* taskbar only shows icons (labels are still there for screen readers) */
+  .start-btn span,
+  .task-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .tray-time {
+    display: none;
+  }
+
+  .start-btn,
+  .task-btn {
+    justify-content: center;
+    padding: 0 8px;
+  }
+
+  .task-btn {
+    flex: 1 1 0;
+  }
+}
+
+
+/* people who turn on reduce motion in their settings */
+@media (prefers-reduced-motion: reduce) {
+  .reel,
+  .zzz,
+  .ticker-text {
+    animation: none;
+  }
+
+  /* without the animation the news just sits still at the start */
+  .ticker-text {
+    padding-left: 1rem;
+  }
+
+  .weather-fx,
+  .boot-bar span,
+  .particle,
+  .carabao-body,
+  .need-bar span,
+  .furrow-carabao {
+    animation: none;
+    transition: none;
+  }
+
+  body {
+    transition: none;
+  }
+}
+
+/* link back to the new (revamped) version, pinned in the top right under the ticker */
+.classic-back {
+  position: fixed;
+  top: 34px;
+  right: 8px;
+  z-index: 100;
+  padding: 4px 8px;
+  background-color: var(--yellow);
+  border: 2px outset var(--face);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.classic-back:hover {
+  text-decoration: underline;
+}
+
+/* on phones the pinned link covered the farm title, so it becomes a normal strip at the top */
+@media (max-width: 700px) {
+  .classic-back {
+    position: static;
+    display: block;
+    text-align: center;
+  }
+}
